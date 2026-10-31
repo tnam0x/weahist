@@ -22,13 +22,10 @@ def test_daily_cards_draw_low_high_band_under_mean(app: App) -> None:
     )
 
 
-def test_hourly_view_shades_weekends(app: App) -> None:
+def test_hourly_view_does_not_shade_weekends(app: App) -> None:
     app.open()  # Mar 9–15, 2026: Sat 14th and Sun 15th
     rects = [s for s in app.layout()["shapes"] if s["type"] == "rect" and s["yref"] == "y domain"]
-    assert [(r["x0"][:10], r["x1"][:10]) for r in rects] == [
-        ("2026-03-14", "2026-03-15"),
-        ("2026-03-15", "2026-03-16"),
-    ]
+    assert rects == []
 
 
 def test_aqi_card_lists_visible_bands(app: App) -> None:

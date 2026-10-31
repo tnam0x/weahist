@@ -205,7 +205,7 @@ function aqiChart(ctx, values) {
     });
   });
 
-  // Day separators/weekends go on top of the bands (shapes draw in order).
+  // Day separators go on top of the bands (shapes draw in order).
   layout.shapes.push(...decorations);
 
   const data = [
@@ -259,27 +259,10 @@ function annotateExtreme(layout, times, values, which, { p, color, unit, digits,
   });
 }
 
-/** Solid hairline day separators and a faint weekend wash (hourly views). */
+/** Solid hairline day separators (hourly views). */
 function addTimeDecorations(layout, times, p) {
   if (times.length === 0) return;
   const days = collectDays(times);
-  for (const day of days) {
-    const weekday = new Date(`${day}T12:00:00`).getDay();
-    if (weekday === 0 || weekday === 6) {
-      layout.shapes.push({
-        type: "rect",
-        xref: "x",
-        yref: "y domain",
-        x0: `${day}T00:00:00`,
-        x1: `${addDays(day, 1)}T00:00:00`,
-        y0: 0,
-        y1: 1,
-        fillcolor: p.weekendFill,
-        line: { width: 0 },
-        layer: "below",
-      });
-    }
-  }
   for (const day of days.slice(1)) {
     layout.shapes.push({
       type: "line",

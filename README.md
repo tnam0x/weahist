@@ -14,7 +14,7 @@ For any location you choose:
   - daily views show the **low–high range as a band** with the mean line on top;
   - the AQI card draws the official EPA color bands (Good → Hazardous) behind the line.
 - Hovering (or tapping) one chart shows the same moment in all three; zooming one zooms them all.
-- Weekends are gently shaded and day boundaries are marked on hourly views.
+- Day boundaries are marked on hourly views.
 - Every chart has a **Table** view with the exact numbers.
 
 ## What you can do
