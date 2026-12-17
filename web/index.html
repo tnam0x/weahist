@@ -43,8 +43,8 @@
     <!-- seo:end -->
     <meta name="google-site-verification" content="r2hgn0k3fc2JS9AOKMQWhlQAfXCAjZBlYzTFnG0MlUM" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fcfcfb" />
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1a1a19" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f2f5f9" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a111d" />
 
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
@@ -83,7 +83,9 @@
         aria-label="Đóng"
         data-i18n-aria="dismiss"
       >
-        ✕
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </svg>
       </button>
     </div>
 
@@ -104,11 +106,13 @@
               <span class="btn-label" data-i18n="share">Chia sẻ</span>
             </button>
             <button type="button" id="lang-toggle" class="btn-ghost header-btn lang-btn" lang="en" aria-label="Switch to English" title="Switch to English" data-i18n-aria="language.switch" data-i18n-title="language.switch">EN</button>
-            <select id="theme-select" class="theme-select" aria-label="Giao diện" data-i18n-aria="theme">
-              <option value="system" data-i18n="theme.system">🖥 Hệ thống</option>
-              <option value="light" data-i18n="theme.light">☀ Sáng</option>
-              <option value="dark" data-i18n="theme.dark">🌙 Tối</option>
-            </select>
+            <span class="select-wrap">
+              <select id="theme-select" class="theme-select" aria-label="Giao diện" data-i18n-aria="theme">
+                <option value="system" data-i18n="theme.system">Hệ thống</option>
+                <option value="light" data-i18n="theme.light">Sáng</option>
+                <option value="dark" data-i18n="theme.dark">Tối</option>
+              </select>
+            </span>
           </div>
         </div>
       </header>
@@ -265,13 +269,13 @@
         Weather History cho biết thời tiết và không khí thực tế ở mọi thành phố: nhiệt độ, độ ẩm tương đối và chỉ số chất lượng không khí (AQI) theo giờ hoặc theo ngày, từ 24 giờ qua đến cả năm, kèm khuyến nghị sức khỏe của EPA. Dữ liệu lấy từ API mã nguồn mở Open-Meteo (tái phân tích ECMWF và chất lượng không khí CAMS). Miễn phí — không cần đăng ký, không cần API key.
       </p>
       <!-- city-index -->
-      <div>
+      <div class="footer-meta">
         <span data-i18n="footer.source">Nguồn:</span>
         <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>
         · <a href="#" id="reset-prefs" data-i18n="footer.reset">Đặt lại tùy chọn</a>
       </div>
       <div class="author">
-        <span data-i18n="footer.madeWith">Làm với</span> <span class="heart" aria-label="love">❤️</span>
+        <span data-i18n="footer.madeWith">Làm với</span> <span class="heart" role="img" aria-label="love"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.6 4.5c2.1 0 3.7 1.2 5.4 3.1 1.7-1.9 3.3-3.1 5.4-3.1 3.6 0 5.7 3.8 4.2 7.2C19.5 16.4 12 21 12 21Z" /></svg></span>
         <span data-i18n="footer.by">bởi</span>
         <strong>tnam0x</strong> ·
         <a href="mailto:namtran4194@gmail.com">namtran4194@gmail.com</a>

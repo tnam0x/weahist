@@ -19,11 +19,11 @@ For any location you choose:
 
 ## What you can do
 
-- **Search any city in the world** with suggestions as you type, or use **📍 my location**.
+- **Search any city in the world** with suggestions as you type, or use **my location**.
 - **Recent places**: focus the location box to jump back to your last five places.
 - **Pick a time range** with one tap — 24h, 3d, 7d *(default)*, 2w, 30d, 3m, 6m, 1y — or a **custom date range** of up to 366 days. Ranges over 30 days switch to a daily view.
 - **Switch units** between °C and °F.
-- **Choose a theme**: 🖥 System (follows your OS), ☀ Light, or 🌙 Dark.
+- **Choose a theme**: System (follows your OS), Light, or Dark.
 - **Share** the current view as a link (copied to the clipboard, or the native share sheet on phones).
 - **Download** the data as CSV, or any chart as a PNG.
 - **Vietnamese or English**: the site is in Vietnamese by default; the EN/VI button switches the whole page (numbers and dates too) without reloading.

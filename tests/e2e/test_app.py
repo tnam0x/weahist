@@ -245,15 +245,15 @@ def test_theme_switch_restyles_page_and_chart(app: App) -> None:
     page = app.page
     html = page.locator("html")
     expect(html).to_have_attribute("data-theme", "light")
-    assert app.layout()["paper_bgcolor"] == "#fcfcfb"
+    assert app.layout()["paper_bgcolor"] == "#ffffff"
 
     page.select_option("#theme-select", "dark")
     expect(html).to_have_attribute("data-theme", "dark")
     page.wait_for_function(
-        "() => document.getElementById('chart-temperature').layout.paper_bgcolor === '#1a1a19'"
+        "() => document.getElementById('chart-temperature').layout.paper_bgcolor === '#121c2c'"
     )
     # Body background has a 0.2s CSS transition; to_have_css retries until it settles.
-    expect(page.locator("body")).to_have_css("background-color", "rgb(13, 13, 13)")
+    expect(page.locator("body")).to_have_css("background-color", "rgb(10, 17, 29)")
     assert app.prefs()["theme"] == "dark"  # type: ignore[index]
     # Re-theming reuses the cached history instead of refetching.
     assert len(app.mock.calls("forecast")) == 1
@@ -268,7 +268,7 @@ def test_system_theme_follows_os_preference(app: App) -> None:
     app.page.emulate_media(color_scheme="light")
     expect(app.page.locator("html")).to_have_attribute("data-theme", "light")
     app.page.wait_for_function(
-        "() => document.getElementById('chart-temperature').layout.paper_bgcolor === '#fcfcfb'"
+        "() => document.getElementById('chart-temperature').layout.paper_bgcolor === '#ffffff'"
     )
 
 

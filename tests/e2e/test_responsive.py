@@ -308,7 +308,7 @@ def test_dark_theme_on_phone(make_app: Callable[..., App]) -> None:
         color_scheme="dark",
     ).open()
     expect(app.page.locator("html")).to_have_attribute("data-theme", "dark")
-    assert app.layout()["paper_bgcolor"] == "#1a1a19"
+    assert app.layout()["paper_bgcolor"] == "#121c2c"
     scroll_w, client_w = app.page.evaluate(
         "() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]"
     )
